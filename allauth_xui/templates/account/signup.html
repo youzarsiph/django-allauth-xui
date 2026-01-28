@@ -33,7 +33,7 @@
 
   <!---->
   {% if PASSKEY_SIGNUP_ENABLED %}
-  <div role="separator" class="divider divider-primary text-primary font-bold">
+  <div role="separator" class="divider divider-neutral font-bold">
     {% trans 'OR' %}
   </div>
 
@@ -51,7 +51,7 @@
   <!---->
   {% if SOCIALACCOUNT_ENABLED %}
   <!---->
-  {% include "socialaccount/snippets/login.html" with page_layout="entrance" %}
+  {% include 'socialaccount/snippets/login.html' with page_layout="entrance" %}
   <!---->
   {% endif %}
 </div>

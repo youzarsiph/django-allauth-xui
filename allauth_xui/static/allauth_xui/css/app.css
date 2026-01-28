@@ -21,6 +21,6 @@
 
 @layer base {
   .container-prose {
-    @apply prose w-full mx-auto prose-sm prose-video:rounded-box 2xl:prose-lg prose-a:link prose-a:link-hover prose-a:link-info prose-a:font-semibold;
+    @apply w-full mx-auto prose prose-sm lg:prose-base xl:prose-lg 2xl:prose-xl prose-a:link prose-a:no-underline prose-a:link-hover prose-a:link-info prose-a:font-semibold;
   }
 }

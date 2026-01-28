@@ -34,7 +34,7 @@
             name="account"
             value="{{ account.account.pk }}"
             id="id_account_{{ account.account.pk }}"
-            class="radio radio-sm radio-primary lg:radio-md"
+            class="radio radio-sm checked:radio-primary lg:radio-md"
           />
 
           <span>{{ account }}</span>
@@ -59,8 +59,8 @@
 
   <!---->
   <h2>{% trans 'Add a Third-Party Account' %}</h2>
-  {% include "socialaccount/snippets/provider_list.html" with process="connect" %}
+  {% include 'socialaccount/snippets/provider_list.html' with process='connect' %}
   <!---->
-  {% include "socialaccount/snippets/login_extra.html" %}
+  {% include 'socialaccount/snippets/login_extra.html' %}
 </div>
 {% endblock %}

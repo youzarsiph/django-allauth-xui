@@ -25,7 +25,7 @@
   {{ js_data|json_script:"js_data" }}
 
   <!---->
-  {% include "mfa/webauthn/snippets/scripts.html" %}
+  {% include 'mfa/webauthn/snippets/scripts.html' %}
 
   <script
     data-allauth-onload="allauth.webauthn.forms.authenticateForm"

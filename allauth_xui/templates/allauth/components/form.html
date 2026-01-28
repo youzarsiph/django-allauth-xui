@@ -5,8 +5,11 @@
 <div class="not-prose toast toast-top toast-end z-10 top-20 lg:top-24">
   <ol class="grid gap-4 max-w-2xl mx-auto">
     {% for field, errors in form.errors.items %}
-    <li class="alert alert-soft alert-horizontal alert-error">
-      <i data-lucide="x-circle" class="size-4 lg:size-6"></i>
+    <li class="alert alert-soft alert-error">
+      <div class="tooltip tooltip-error" data-tip="{% trans 'Error' %}">
+        <i data-lucide="x-circle" class="size-4 lg:size-6"></i>
+        <span class="sr-only">{% trans 'Error' %}</span>
+      </div>
 
       <div>{{ errors }}</div>
     </li>
@@ -33,33 +36,27 @@
   // Style inputs
   document
     .querySelectorAll("form > div > input")
-    .forEach((e) =>
-      e.classList.add("input", "input-primary", "w-full", "validator")
-    );
+    .forEach((e) => e.classList.add("input", "w-full", "validator"));
   document
     .querySelectorAll("form > div > input[type=checkbox]")
     .forEach((e) => {
-      e.classList.remove("input", "input-primary", "w-full");
-      e.classList.add("checkbox", "checkbox-primary");
+      e.classList.remove("input", "w-full");
+      e.classList.add("checkbox", "checked:checkbox-primary");
     });
   document.querySelectorAll("form > div > input[type=radio]").forEach((e) => {
-    e.classList.remove("input", "input-primary", "w-full");
-    e.classList.add("radio", "radio-primary");
+    e.classList.remove("input", "w-full");
+    e.classList.add("radio", "checked:radio-primary");
   });
   document.querySelectorAll("form > div > input[type=file]").forEach((e) => {
-    e.classList.remove("input", "input-primary");
-    e.classList.add("file-input", "file-input-primary");
+    e.classList.remove("input");
+    e.classList.add("file-input");
   });
   document
     .querySelectorAll("form > div > textarea")
-    .forEach((e) =>
-      e.classList.add("textarea", "textarea-primary", "w-full", "validator")
-    );
+    .forEach((e) => e.classList.add("textarea", "w-full", "validator"));
   document
     .querySelectorAll("form > div > select")
-    .forEach((e) =>
-      e.classList.add("select", "select-primary", "w-full", "validator")
-    );
+    .forEach((e) => e.classList.add("select", "w-full", "validator"));
 
   // Style error lists
   document

@@ -39,7 +39,7 @@
   </form>
 
   {% if "webauthn" in MFA_SUPPORTED_TYPES %}
-  <div role="separator" class="divider divider-primary text-primary font-bold">
+  <div role="separator" class="divider divider-neutral font-bold">
     {% trans 'OR' %}
   </div>
 
@@ -50,7 +50,7 @@
       type="button"
       form="webauthn_form"
       id="mfa_webauthn_authenticate"
-      class="btn btn-sm btn-soft btn-primary lg:btn-md 2xl:btn-lg"
+      class="btn btn-sm btn-secondary lg:btn-md 2xl:btn-lg"
     >
       <i data-lucide="key" class="size-4 lg:size-6"></i>
       {% trans "Use a security key" %}
@@ -58,7 +58,7 @@
     <button
       type="submit"
       form="logout-from-stage"
-      class="btn btn-sm btn-soft btn-ghost lg:btn-md 2xl:btn-lg"
+      class="btn btn-sm btn-ghost lg:btn-md 2xl:btn-lg"
     >
       <i data-lucide="circle-x" class="size-4 lg:size-6"></i>
       {% trans "Cancel" %}
@@ -79,7 +79,7 @@
     <!---->
     {{ js_data|json_script:"js_data" }}
     <!---->
-    {% include "mfa/webauthn/snippets/scripts.html" %}
+    {% include 'mfa/webauthn/snippets/scripts.html' %}
     <script
       data-allauth-onload="allauth.webauthn.forms.authenticateForm"
       type="application/json"

@@ -2,12 +2,8 @@
 
 [![CI](https://github.com/youzarsiph/django-allauth-xui/actions/workflows/ci.yml/badge.svg)](https://github.com/youzarsiph/django-allauth-xui/actions/workflows/ci.yml)
 [![CD](https://github.com/youzarsiph/django-allauth-xui/actions/workflows/cd.yml/badge.svg)](https://github.com/youzarsiph/django-allauth-xui/actions/workflows/cd.yml)
-[![Code Style: Black](https://github.com/youzarsiph/django-allauth-xui/actions/workflows/black.yml/badge.svg)](https://github.com/youzarsiph/django-allauth-xui/actions/workflows/black.yml)
-[![Code Linting: Ruff](https://github.com/youzarsiph/django-allauth-xui/actions/workflows/ruff.yml/badge.svg)](https://github.com/youzarsiph/django-allauth-xui/actions/workflows/ruff.yml)
 [![PyPI - Version](https://img.shields.io/pypi/v/django-allauth-xui?logo=pypi&logoColor=white)](https://pypi.org/project/django-allauth-xui/)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/django-allauth-xui?logo=python&logoColor=white)](https://pypi.org/project/django-allauth-xui/)
-[![PyPI - Downloads](https://img.shields.io/pypi/dm/django-allauth-xui?logo=pypi&logoColor=white)](https://pypi.org/project/django-allauth-xui/)
-[![PyPI - License](https://img.shields.io/pypi/l/django-allauth-xui?logo=pypi&logoColor=white)](https://pypi.org/project/django-allauth-xui/)
 
 ---
 
@@ -202,8 +198,7 @@ These template blocks let you tailor layouts, branding, and theming without rewr
 - **navbar_start:** Content in start of navbar.
 - **navbar_center:** Content in center of navbar.
 - **navbar_end:** Content in end of navbar.
-- **theme_selector:** Theme select dropdown.
-- **theme_toggle:** Theme toggle button.
+- **themes:** Theme select dropdown and toggle button.
 - **toggle_theme:** Secondary theme name `dark`.
 - **breadcrumbs:** Breadcrumb navigation.
 - **content:** Sidebar content (main content).

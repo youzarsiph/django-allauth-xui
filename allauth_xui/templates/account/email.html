@@ -9,7 +9,7 @@
 {% if can_add_email %}
 <div
   data-tip="{% trans 'Add new email' %}"
-  class="tooltip tooltip-left tooltip-primary rtl:tooltip-right"
+  class="tooltip tooltip-left rtl:tooltip-right"
 >
   <button
     name="action_primary"
@@ -23,8 +23,8 @@
 </div>
 
 <dialog id="newEmail" class="modal not-prose">
-  <section class="relative modal-box grid max-w-xl gap-6 bg-base-200">
-    <header class="flex items-center justify-between gap-4 text-primary">
+  <section class="relative modal-box grid max-w-xl gap-6 bg-base-100">
+    <header class="flex items-center justify-between gap-4">
       <h2 class="text-lg font-semibold lg:text-2xl">
         {% trans 'Add Email Address' %}
       </h2>
@@ -62,8 +62,9 @@
   </section>
 </dialog>
 {% endif %}
+
 <!---->
-{% endblock %}
+{{ block.super }}{% endblock %}
 
 <!---->
 {% block content %}
@@ -86,33 +87,21 @@
       <fieldset class="fieldset border border-base-300 rounded-box p-4">
         <legend class="fieldset-legend">
           {% if emailaddress.primary %}
-          <span
-            class="tooltip tooltip-primary"
-            data-tip="{% trans 'Primary' %}"
-          >
-            <i
-              data-lucide="circle-check"
-              class="size-4 text-primary lg:size-6"
-            ></i>
+          <span class="tooltip" data-tip="{% trans 'Primary' %}">
+            <i data-lucide="circle-check" class="size-4 lg:size-6"></i>
             <span class="sr-only">{% trans 'Primary' %}</span>
           </span>
           {% endif %}
 
           <!---->
           {% if emailaddress.verified %}
-          <span class="tooltip tooltip-info" data-tip="{% trans 'Verified' %}">
-            <i data-lucide="badge-check" class="size-4 text-info lg:size-6"></i>
+          <span class="tooltip" data-tip="{% trans 'Verified' %}">
+            <i data-lucide="badge-check" class="size-4 lg:size-6"></i>
             <span class="sr-only">{% trans 'Verified' %}</span>
           </span>
           {% else %}
-          <span
-            class="tooltip tooltip-warning"
-            data-tip="{% trans 'Unverified' %}"
-          >
-            <i
-              data-lucide="badge-alert"
-              class="size-4 text-warning lg:size-6"
-            ></i>
+          <span class="tooltip" data-tip="{% trans 'Unverified' %}">
+            <i data-lucide="badge-alert" class="size-4 lg:size-6"></i>
             <span class="sr-only">{% trans 'Unverified' %}</span>
           </span>
           {% endif %}
@@ -125,7 +114,7 @@
             name="email"
             id="{{ radio.id }}"
             value="{{ emailaddress.email }}"
-            class="radio radio-sm radio-primary lg:radio-md"
+            class="radio radio-sm checked:radio-primary lg:radio-md"
           />
 
           <span>{{ emailaddress.email }}</span>
@@ -148,7 +137,7 @@
       <button
         type="submit"
         name="action_send"
-        class="grow btn btn-sm btn-soft btn-primary lg:btn-md 2xl:btn-lg"
+        class="grow btn btn-sm btn-secondary lg:btn-md 2xl:btn-lg"
       >
         <i data-lucide="badge-plus" class="size-4 lg:size-6"></i>
         {% trans 'Re-send Verification' %}
@@ -165,7 +154,7 @@
   </form>
   {% else %}
   <!---->
-  {% include "account/snippets/warn_no_email.html" %}
+  {% include 'account/snippets/warn_no_email.html' %}
   <!---->
   {% endif %}
 </div>

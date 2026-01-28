@@ -22,7 +22,7 @@
     {% csrf_token %}{{ redirect_field }}
 
     <!---->
-    {% include "allauth/components/form.html" with form=verify_form %}
+    {% include 'allauth/components/form.html' with form=verify_form %}
 
     <div class="grid gap-4">
       <button type="submit" class="btn btn-sm btn-primary lg:btn-md 2xl:btn-lg">
@@ -34,7 +34,7 @@
       <button
         type="submit"
         form="resend"
-        class="btn btn-sm btn-soft btn-primary lg:btn-md 2xl:btn-lg"
+        class="btn btn-sm btn-secondary lg:btn-md 2xl:btn-lg"
       >
         <i data-lucide="square-asterisk" class="size-4 lg:size-6"></i>
         {% trans "Request new code" %}
@@ -73,8 +73,8 @@
       </button>
 
       <dialog id="changeModal" class="modal not-prose">
-        <section class="relative modal-box grid max-w-xl gap-6 bg-base-200">
-          <header class="flex items-center justify-between gap-4 text-primary">
+        <section class="relative modal-box grid max-w-xl gap-6 bg-base-100">
+          <header class="flex items-center justify-between gap-4">
             <h2 class="text-lg font-semibold lg:text-2xl">{{ summary_ }}</h2>
 
             <div
@@ -97,7 +97,7 @@
               {% csrf_token %}{{ redirect_field }}
 
               <!---->
-              {% include "allauth/components/form.html" with form=change_form %}
+              {% include 'allauth/components/form.html' with form=change_form %}
 
               <button
                 name="action"

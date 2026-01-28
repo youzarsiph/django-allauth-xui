@@ -1,6 +1,6 @@
 {% load i18n static account %}{% user_display request.user as user_display %}
 
-<!DOCTYPE html>
+<!doctype html>
 <html
   lang="{{ LANGUAGE_CODE }}"
   dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}"
@@ -53,7 +53,7 @@
                     {% block navbar_start %}{% endblock %}
 
                     <li
-                      class="tooltip tooltip-right rtl:tooltip-left tooltip-primary lg:hidden"
+                      class="tooltip tooltip-right rtl:tooltip-left lg:hidden"
                       data-tip="{% trans 'Open drawer' %}"
                     >
                       <label
@@ -95,388 +95,18 @@
                   {% block navbar_center %}{% endblock %}
 
                   <ul class="navbar-end gap-4">
-                    {% block navbar_end %}{% endblock %}
-
                     <!---->
-                    {% block theme_selector %}
-                    <li
-                      class="tooltip tooltip-left rtl:tooltip-right"
-                      data-tip="{% trans 'Theme' %}"
-                    >
-                      <button
-                        popovertarget="theme"
-                        style="anchor-name: --theme"
-                        class="btn btn-sm lg:btn-md 2xl:btn-lg btn-square btn-ghost"
-                      >
-                        <i
-                          data-lucide="swatch-book"
-                          class="size-4 lg:size-6"
-                        ></i>
-                        <span class="sr-only">{% trans 'Theme' %}</span>
-                      </button>
-
-                      <ul
-                        popover
-                        id="theme"
-                        style="position-anchor: --theme; max-height: 20rem"
-                        class="menu dropdown dropdown-left bg-base-100/50 rounded-box shadow-lg backdrop-blur-3xl rtl:dropdown-right"
-                      >
-                        <li class="menu-title">{% trans 'Select a theme' %}</li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Default"
-                            value="default"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Light"
-                            value="light"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Dark"
-                            value="dark"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Cupcake"
-                            value="cupcake"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Bumblebee"
-                            value="bumblebee"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Emerald"
-                            value="emerald"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Corporate"
-                            value="corporate"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Synthwave"
-                            value="synthwave"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Retro"
-                            value="retro"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Cyberpunk"
-                            value="cyberpunk"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Valentine"
-                            value="valentine"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Halloween"
-                            value="halloween"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Garden"
-                            value="garden"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Forest"
-                            value="forest"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Aqua"
-                            value="aqua"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Lofi"
-                            value="lofi"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Pastel"
-                            value="pastel"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Fantasy"
-                            value="fantasy"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Wireframe"
-                            value="wireframe"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Black"
-                            value="black"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Luxury"
-                            value="luxury"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Dracula"
-                            value="dracula"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Cmyk"
-                            value="cmyk"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Autumn"
-                            value="autumn"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Business"
-                            value="business"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Acid"
-                            value="acid"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Lemonade"
-                            value="lemonade"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Night"
-                            value="night"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Coffee"
-                            value="coffee"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Winter"
-                            value="winter"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Dim"
-                            value="dim"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Nord"
-                            value="nord"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Sunset"
-                            value="sunset"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Caramellatte"
-                            value="caramellatte"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Abyss"
-                            value="abyss"
-                          />
-                        </li>
-                        <li>
-                          <input
-                            type="radio"
-                            name="theme-dropdown"
-                            class="theme-controller btn btn-block btn-ghost justify-start"
-                            aria-label="Silk"
-                            value="silk"
-                          />
-                        </li>
-                      </ul>
-                    </li>
+                    {% block navbar_end %}
+                    <!---->
+                    {% block themes %}
+                    <!---->
+                    {% include 'allauth/components/themes.html' %}
+                    <!---->
                     {% endblock %}
 
                     <!---->
-                    {% block theme_toggle %}
-                    <li
-                      class="tooltip tooltip-left rtl:tooltip-right"
-                      data-tip="{% trans 'Toggle theme' %}"
-                    >
-                      <label
-                        class="swap swap-rotate btn btn-sm lg:btn-md 2xl:btn-lg btn-square btn-ghost"
-                      >
-                        <input
-                          type="checkbox"
-                          class="theme-controller"
-                          value="{% block toggle_theme %}dark{% endblock %}"
-                        />
-                        <i
-                          data-lucide="sun"
-                          class="swap-off size-4 lg:size-6"
-                        ></i>
-                        <i
-                          data-lucide="moon-star"
-                          class="swap-on size-4 lg:size-6"
-                        ></i>
-                        <span class="sr-only">
-                          {% trans 'Toggle theme' %}
-                        </span>
-                      </label>
-                    </li>
+                    {% include 'allauth/components/languages.html' %}
+                    <!---->
                     {% endblock %}
                   </ul>
                 </nav>
@@ -501,8 +131,6 @@
                   </nav>
 
                   {% block content %}{% endblock %}
-
-                  <section class="container-prose"></section>
                 </main>
               </div>
             </div>
@@ -518,14 +146,14 @@
             ></label>
 
             <div
-              class="bg-base-100 border-base-300 border-y-base-100 relative flex size-full flex-col overflow-hidden overflow-y-auto border lg:min-w-sm lg:max-w-sm 2xl:min-w-md 2xl:max-w-md"
+              class="bg-base-100 border-base-300 relative flex size-full flex-col overflow-hidden overflow-y-auto border-r rtl:border-l lg:min-w-sm lg:max-w-sm 2xl:min-w-md 2xl:max-w-md"
             >
               <header
-                class="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 p-4 backdrop-blur-3xl"
+                class="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 p-4 backdrop-blur-3xl lg:p-6"
               >
                 <div class="flex items-center gap-2 lg:gap-4">
                   <div
-                    class="tooltip tooltip-right rtl:tooltip-left tooltip-primary md:hidden"
+                    class="tooltip tooltip-right rtl:tooltip-left md:hidden"
                     data-tip="{% trans 'Open drawer' %}"
                   >
                     <label
@@ -541,9 +169,7 @@
                     </label>
                   </div>
 
-                  <h1
-                    class="text-primary font-bold text-lg md:text-xl xl:text-2xl"
-                  >
+                  <h1 class="font-bold text-lg md:text-xl xl:text-2xl">
                     {{ user_display }}
                   </h1>
                 </div>
@@ -653,7 +279,7 @@
         ></label>
 
         <div
-          class="is-drawer-close:w-18 is-drawer-close:lg:w-20 is-drawer-open:w-full md:is-drawer-open:w-sm bg-base-100 border-base-300 flex h-full flex-col items-center gap-4 p-4 md:border-r lg:border-r-0 md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)]"
+          class="is-drawer-close:w-18 is-drawer-close:lg:w-20 is-drawer-open:w-full md:is-drawer-open:w-sm bg-base-100 border-base-300 flex h-full flex-col items-center gap-4 p-4 border-r rtl:border-l md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)]"
         >
           <header class="flex w-full items-center justify-between gap-4">
             {% block drawer_header_start %}{% endblock %}

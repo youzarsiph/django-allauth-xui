@@ -7,15 +7,15 @@
 {% if socialaccount_providers %}
 <!---->
 {% if not SOCIALACCOUNT_ONLY %}
-<div role="separator" class="divider divider-primary text-primary font-bold">
+<div role="separator" class="divider divider-neutral font-bold">
   {% trans 'OR' %}
 </div>
 
 <h2>{% trans 'Or use a third-party' %}</h2>
 {% endif %}
 <!---->
-{% include "socialaccount/snippets/provider_list.html" with process="login" %}
+{% include 'socialaccount/snippets/provider_list.html' with process='login' %}
 <!---->
-{% include "socialaccount/snippets/login_extra.html" %}
+{% include 'socialaccount/snippets/login_extra.html' %}
 <!---->
 {% endif %}

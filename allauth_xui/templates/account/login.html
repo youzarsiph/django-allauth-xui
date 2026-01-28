@@ -29,7 +29,7 @@
 
   <!---->
   {% if LOGIN_BY_CODE_ENABLED or PASSKEY_LOGIN_ENABLED %}
-  <div role="separator" class="divider divider-primary text-primary font-bold">
+  <div role="separator" class="divider divider-neutral font-bold">
     {% trans 'OR' %}
   </div>
 
@@ -39,7 +39,7 @@
       type="submit"
       id="passkey_login"
       form="mfa_login"
-      class="btn btn-sm btn-soft btn-primary lg:btn-md 2xl:btn-lg"
+      class="btn btn-sm btn-secondary lg:btn-md 2xl:btn-lg"
     >
       <i data-lucide="key" class="size-4 lg:size-6"></i>
       {% trans "Sign in with a passkey" %}
@@ -50,7 +50,7 @@
     {% if LOGIN_BY_CODE_ENABLED %}
     <a
       href="{{ request_login_code_url }}"
-      class="btn btn-sm btn-soft btn-primary lg:btn-md 2xl:btn-lg"
+      class="btn btn-sm btn-accent lg:btn-md 2xl:btn-lg"
     >
       <i data-lucide="square-asterisk" class="size-4 lg:size-6"></i>
       {% trans "Send me a sign-in code" %}
@@ -62,7 +62,7 @@
   <!---->
   {% if SOCIALACCOUNT_ENABLED %}
   <!---->
-  {% include "socialaccount/snippets/login.html" with page_layout="entrance" %}
+  {% include 'socialaccount/snippets/login.html' with page_layout='entrance' %}
   <!---->
   {% endif %}
 </div>
@@ -73,8 +73,7 @@
 <!---->
 {% if PASSKEY_LOGIN_ENABLED %}
 <!---->
-{% include "mfa/webauthn/snippets/login_script.html" with
-button_id="passkey_login" %}
+{% include 'mfa/webauthn/snippets/login_script.html' with button_id='passkey_login' %}
 <!---->
 {% endif %}
 <!---->

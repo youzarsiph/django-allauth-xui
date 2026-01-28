@@ -10,7 +10,7 @@
 
   {% if not emailaddresses %}
   <!---->
-  {% include "account/snippets/warn_no_email.html" %}
+  {% include 'account/snippets/warn_no_email.html' %}
   <!---->
   {% endif %}
 
@@ -27,7 +27,7 @@
           disabled
           type="email"
           id="current_email"
-          class="input input-primary w-full"
+          class="input w-full"
           value="{{ current_emailaddress.email }}"
         />
       </label>
@@ -55,7 +55,7 @@
           type="email"
           id="new_email"
           value="{{ new_emailaddress.email }}"
-          class="input input-primary w-full"
+          class="input w-full"
         />
       </label>
 
@@ -96,7 +96,7 @@
           name="email"
           id="{{ form.email.auto_id }}"
           value="{{ form.email.value }}"
-          class="input input-primary w-full"
+          class="input w-full"
         />
       </label>
     </fieldset>
