@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "django-allauth-xui"
-version = "0.1.2"
+version = "0.1.3"
 description = "Modern, responsive UI layer for django-allauth, styled with TailwindCSS and daisyUI."
 authors = ["Yousef Abu Shanab <josephyousef249@gmail.com>"]
 license = "MIT"
@@ -11,8 +11,8 @@ repository = "https://github.com/youzarsiph/django-allauth-xui"
 documentation = "https://github.com/youzarsiph/django-allauth-xui"
 
 [tool.poetry.dependencies]
-python = ">=3.11"
-django = ">=5.2.7"
+python = ">=3.13"
+django = ">=6.0"
 django-allauth = ">=65.13.0"
 
 [tool.poetry.group.dev.dependencies]

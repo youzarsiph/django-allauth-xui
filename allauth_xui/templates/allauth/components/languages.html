@@ -6,11 +6,12 @@
   class="tooltip tooltip-left rtl:tooltip-right"
   data-tip="{% trans 'Language' %}"
 >
+  {% url 'set_language' as action %}
   <form
     id="lang-form"
     method="post"
     class="hidden"
-    action="{% url 'set_language' %}"
+    action="{{ action }}"
   >
     {% csrf_token %}
     <input name="next" type="hidden" value="{{ redirect_to }}" />

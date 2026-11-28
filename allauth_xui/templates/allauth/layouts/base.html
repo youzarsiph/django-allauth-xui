@@ -1,4 +1,8 @@
-{% load i18n static account %}{% user_display request.user as user_display %}
+<!--
+  {% load i18n static account %}
+  {% user_display request.user as user_display %}
+  {% url 'account_profile' as home_url %}
+-->
 
 <!doctype html>
 <html
@@ -27,26 +31,27 @@
   </head>
 
   <body
-    class="bg-base-300 font-sans h-dvh overflow-hidden md:p-1 lg:p-2 rtl:font-kufi"
+    class="bg-base-300 font-sans h-dvh overflow-hidden md:p-1 xl:p-2 rtl:font-kufi"
   >
     <div
-      class="drawer h-dvh bg-base-100 overflow-hidden md:rounded-box md:drawer-open md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)]"
+      class="drawer h-dvh bg-base-100 overflow-hidden md:rounded-box md:drawer-open md:max-h-[calc(100dvh-0.5rem)] xl:max-h-[calc(100dvh-1rem)]"
     >
       <input id="drawer" type="checkbox" class="drawer-toggle" />
 
       <section
-        class="drawer-content size-full max-h-dvh md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)]"
+        class="drawer-content size-full max-h-dvh md:max-h-[calc(100dvh-0.5rem)] xl:max-h-[calc(100dvh-1rem)]"
       >
         {% block drawer_content %}
         <div
-          class="drawer max-h-dvh md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)] lg:drawer-open"
+          class="drawer max-h-dvh md:max-h-[calc(100dvh-0.5rem)] xl:max-h-[calc(100dvh-1rem)] lg:drawer-open"
         >
           <input id="sidebar" type="checkbox" class="drawer-toggle" />
 
           <section
-            class="drawer-content max-h-dvh md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)]"
+            class="drawer-content max-h-dvh md:max-h-[calc(100dvh-0.5rem)] xl:max-h-[calc(100dvh-1rem)]"
           >
             <div class="relative size-full">
+              {% partialdef navbar inline %}
               <header class="absolute inset-x-0 top-0 z-10 backdrop-blur-3xl">
                 <nav class="navbar p-4">
                   <ul class="navbar-start gap-4">
@@ -57,7 +62,7 @@
                       data-tip="{% trans 'Open drawer' %}"
                     >
                       <label
-                        for="sidebar"
+                        for="{{ for|default:'sidebar' }}"
                         aria-label="{% trans 'close sidebar' %}"
                         class="btn btn-sm lg:btn-md 2xl:btn-lg btn-square btn-ghost"
                       >
@@ -69,25 +74,27 @@
                     <!---->
                     {% block branding %}
                     <li
-                      class="tooltip tooltip-right rtl:tooltip-left tooltip-primary md:hidden"
+                      class="tooltip tooltip-right tooltip-primary before:bg-linear-90 before:from-primary before:to-secondary rtl:before:-bg-linear-90 rtl:tooltip-left md:hidden"
                       data-tip="{% trans 'Accounts' %}"
                     >
+                      {% partialdef brand inline %}
                       <h1 class="relative">
                         <a
-                          href="{% url 'account_profile' %}"
-                          class="btn btn-square btn-primary lg:btn-lg 2xl:btn-lg"
+                          href="{{ link|default:home_url }}"
+                          class="btn btn-square btn-lg btn-primary bg-linear-0 from-primary to-secondary lg:btn-xl"
                         >
                           <div
-                            class="btn btn-square btn-primary rotate-45 p-0 shadow-none lg:btn-lg 2xl:btn-lg"
+                            class="btn btn-square btn-lg btn-primary bg-linear-0 from-primary to-secondary rotate-45 p-0 shadow-none lg:btn-xl"
                           >
                             <i
-                              data-lucide="shield-user"
+                              data-lucide="{{ icon|default:'shield-user' }}"
                               class="-rotate-45 lg:size-8 2xl:size-10"
                             ></i>
                           </div>
                           <span class="sr-only">{% trans 'Accounts' %}</span>
                         </a>
                       </h1>
+                      {% endpartialdef %}
                     </li>
                     {% endblock %}
                   </ul>
@@ -111,9 +118,10 @@
                   </ul>
                 </nav>
               </header>
+              {% endpartialdef %}
 
               <div
-                class="size-full max-h-dvh overflow-y-auto px-4 py-24 md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)]"
+                class="size-full max-h-dvh overflow-y-auto px-4 py-24 md:max-h-[calc(100dvh-0.5rem)] xl:max-h-[calc(100dvh-1rem)]"
               >
                 <main class="container mx-auto grid gap-8">
                   {% include 'allauth/components/messages.html' %}
@@ -121,7 +129,7 @@
                   <nav class="breadcrumbs text-sm">
                     <ol>
                       <li>
-                        <a href="{% url 'account_profile' %}">
+                        <a href="{{ home_url }}">
                           <i data-lucide="user" class="size-4"></i>
                           {% trans 'Account' %}
                         </a>
@@ -137,7 +145,7 @@
           </section>
 
           <section
-            class="drawer-side z-50 max-h-dvh md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)]"
+            class="drawer-side z-50 max-h-dvh md:max-h-[calc(100dvh-0.5rem)] xl:max-h-[calc(100dvh-1rem)]"
           >
             <label
               for="sidebar"
@@ -148,51 +156,60 @@
             <div
               class="bg-base-100 border-base-300 relative flex size-full flex-col overflow-hidden overflow-y-auto border-r rtl:border-l lg:min-w-sm lg:max-w-sm 2xl:min-w-md 2xl:max-w-md"
             >
-              <header
-                class="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 p-4 backdrop-blur-3xl lg:p-6"
-              >
-                <div class="flex items-center gap-2 lg:gap-4">
-                  <div
-                    class="tooltip tooltip-right rtl:tooltip-left md:hidden"
-                    data-tip="{% trans 'Open drawer' %}"
-                  >
-                    <label
-                      for="drawer"
-                      aria-label="{% trans 'close sidebar' %}"
-                      class="btn btn-sm lg:btn-md 2xl:btn-lg btn-square btn-ghost"
+              <header class="absolute inset-x-0 top-0 z-10 backdrop-blur-3xl">
+                <nav class="navbar p-4 lg:py-6">
+                  <ul class="navbar-start gap-4">
+                    <li
+                      class="tooltip tooltip-right rtl:tooltip-left md:hidden"
+                      data-tip="{% trans 'Open drawer' %}"
                     >
-                      <i
-                        data-lucide="panel-left-open"
-                        class="size-4 lg:size-6"
-                      ></i>
-                      <span class="sr-only">{% trans 'Open drawer' %}</span>
-                    </label>
-                  </div>
+                      <label
+                        for="drawer"
+                        aria-label="{% trans 'close sidebar' %}"
+                        class="btn btn-sm lg:btn-md 2xl:btn-lg btn-square btn-ghost"
+                      >
+                        <i
+                          data-lucide="panel-left-open"
+                          class="size-4 lg:size-6"
+                        ></i>
+                        <span class="sr-only">{% trans 'Open drawer' %}</span>
+                      </label>
+                    </li>
 
-                  <h1 class="font-bold text-lg md:text-xl xl:text-2xl">
-                    {{ user_display }}
-                  </h1>
-                </div>
-
-                <div class="flex items-center gap-2 lg:gap-4">
-                  <div
-                    class="tooltip tooltip-left rtl:tooltip-right lg:hidden"
-                    data-tip="{% trans 'Close' %}"
-                  >
-                    <label
-                      for="sidebar"
-                      aria-label="{% trans 'close sidebar' %}"
-                      class="btn btn-sm lg:btn-md 2xl:btn-lg btn-square btn-ghost"
+                    <li
+                      class="tooltip tooltip-right tooltip-primary before:bg-linear-90 before:from-primary before:to-secondary rtl:before:-bg-linear-90 rtl:tooltip-left lg:hidden"
+                      data-tip="{% trans 'Accounts' %}"
                     >
-                      <i data-lucide="x" class="size-4 lg:size-6"></i>
-                      <span class="sr-only">{% trans 'Close' %}</span>
-                    </label>
-                  </div>
-                </div>
+                      {% partial brand %}
+                    </li>
+
+                    <li>
+                      <h1 class="font-bold text-lg md:text-xl xl:text-2xl">
+                        {% trans 'Accounts' %}
+                      </h1>
+                    </li>
+                  </ul>
+
+                  <ul class="navbar-end gap-2 lg:gap-4">
+                    <li
+                      class="tooltip tooltip-left rtl:tooltip-right lg:hidden"
+                      data-tip="{% trans 'Close' %}"
+                    >
+                      <label
+                        for="sidebar"
+                        aria-label="{% trans 'close sidebar' %}"
+                        class="btn btn-sm lg:btn-md 2xl:btn-lg btn-square btn-ghost"
+                      >
+                        <i data-lucide="x" class="size-4 lg:size-6"></i>
+                        <span class="sr-only">{% trans 'Close' %}</span>
+                      </label>
+                    </li>
+                  </ul>
+                </nav>
               </header>
 
               <div
-                class="flex size-full max-h-dvh flex-col gap-4 overflow-y-auto py-20 md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)]"
+                class="flex size-full max-h-dvh flex-col gap-4 overflow-y-auto py-20 md:max-h-[calc(100dvh-0.5rem)] xl:max-h-[calc(100dvh-1rem)]"
               >
                 <ul class="menu w-full grow gap-2">
                   {% block sidebar_start %}{% endblock %}
@@ -270,7 +287,7 @@
       </section>
 
       <section
-        class="drawer-side is-drawer-close:overflow-visible z-50 md:z-40 lg:z-50 max-h-dvh md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)]"
+        class="drawer-side is-drawer-close:overflow-visible z-50 md:z-40 lg:z-50 max-h-dvh md:max-h-[calc(100dvh-0.5rem)] xl:max-h-[calc(100dvh-1rem)]"
       >
         <label
           for="drawer"
@@ -279,7 +296,7 @@
         ></label>
 
         <div
-          class="is-drawer-close:w-18 is-drawer-close:lg:w-20 is-drawer-open:w-full md:is-drawer-open:w-sm bg-base-100 border-base-300 flex h-full flex-col items-center gap-4 p-4 border-r rtl:border-l md:max-h-[calc(100dvh-0.5rem)] lg:max-h-[calc(100dvh-1rem)]"
+          class="is-drawer-close:w-20 is-drawer-close:lg:w-22 is-drawer-open:w-full md:is-drawer-open:w-sm bg-base-100 border-base-300 flex h-full flex-col items-center gap-4 p-4 border-r rtl:border-l md:max-h-[calc(100dvh-0.5rem)] xl:max-h-[calc(100dvh-1rem)]"
         >
           <header class="flex w-full items-center justify-between gap-4">
             {% block drawer_header_start %}{% endblock %}
@@ -287,25 +304,10 @@
             <!---->
             {% block drawer_branding %}
             <div
-              class="tooltip tooltip-right rtl:tooltip-left tooltip-primary"
+              class="tooltip tooltip-right tooltip-primary before:bg-linear-90 before:from-primary before:to-secondary rtl:before:-bg-linear-90 rtl:tooltip-left"
               data-tip="{% trans 'Accounts' %}"
             >
-              <h1 class="relative">
-                <a
-                  href="{% url 'account_profile' %}"
-                  class="btn btn-square btn-primary lg:btn-lg 2xl:btn-lg"
-                >
-                  <div
-                    class="btn btn-square btn-primary rotate-45 p-0 shadow-none lg:btn-lg 2xl:btn-lg"
-                  >
-                    <i
-                      data-lucide="shield-user"
-                      class="-rotate-45 lg:size-8 2xl:size-10"
-                    ></i>
-                  </div>
-                  <span class="sr-only">{% trans 'Accounts' %}</span>
-                </a>
-              </h1>
+              {% partial brand %}
             </div>
             {% endblock %}
 
@@ -327,7 +329,7 @@
             </div>
           </header>
 
-          <ul class="menu w-full grow gap-2 p-0">
+          <ul class="menu w-full grow gap-2 p-0 lg:menu-lg">
             {% block drawer_start %}{% endblock %}
 
             <!---->
@@ -390,7 +392,7 @@
             {% endblock %}
           </ul>
 
-          <ul class="menu w-full gap-2 p-0">
+          <ul class="menu w-full gap-2 p-0 lg:menu-lg">
             {% block drawer_end %}{% endblock %}
 
             <!---->
