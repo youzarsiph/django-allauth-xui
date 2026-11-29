@@ -52,7 +52,9 @@
           >
             <div class="relative size-full">
               {% partialdef navbar inline %}
-              <header class="absolute inset-x-0 top-0 z-10 backdrop-blur-3xl">
+              <header
+                class="absolute inset-x-0 top-0 z-10 backdrop-blur-3xl shadow-xs md:shadow-none"
+              >
                 <nav class="navbar p-4">
                   <ul class="navbar-start gap-4">
                     {% block navbar_start %}{% endblock %}
@@ -156,7 +158,9 @@
             <div
               class="bg-base-100 border-base-300 relative flex size-full flex-col overflow-hidden overflow-y-auto border-r rtl:border-l lg:min-w-sm lg:max-w-sm 2xl:min-w-md 2xl:max-w-md"
             >
-              <header class="absolute inset-x-0 top-0 z-10 backdrop-blur-3xl">
+              <header
+                class="absolute inset-x-0 top-0 z-10 backdrop-blur-3xl shadow-xs md:shadow-none"
+              >
                 <nav class="navbar p-4 lg:py-6">
                   <ul class="navbar-start gap-4">
                     <li
@@ -176,12 +180,14 @@
                       </label>
                     </li>
 
+                    {% block sidebar_branding %}
                     <li
                       class="tooltip tooltip-right tooltip-primary before:bg-linear-90 before:from-primary before:to-secondary rtl:before:-bg-linear-90 rtl:tooltip-left lg:hidden"
                       data-tip="{% trans 'Accounts' %}"
                     >
                       {% partial brand %}
                     </li>
+                    {% endblock %}
 
                     <li>
                       <h1 class="font-bold text-lg md:text-xl xl:text-2xl">
@@ -298,23 +304,25 @@
         <div
           class="is-drawer-close:w-20 is-drawer-close:lg:w-22 is-drawer-open:w-full md:is-drawer-open:w-sm bg-base-100 border-base-300 flex h-full flex-col items-center gap-4 p-4 border-r rtl:border-l md:max-h-[calc(100dvh-0.5rem)] xl:max-h-[calc(100dvh-1rem)]"
         >
-          <header class="flex w-full items-center justify-between gap-4">
-            {% block drawer_header_start %}{% endblock %}
+          <nav class="navbar backdrop-blur-3xl p-0">
+            <ul class="navbar-start gap-2 lg:gap-4">
+              {% block drawer_header_start %}{% endblock %}
 
-            <!---->
-            {% block drawer_branding %}
-            <div
-              class="tooltip tooltip-right tooltip-primary before:bg-linear-90 before:from-primary before:to-secondary rtl:before:-bg-linear-90 rtl:tooltip-left"
-              data-tip="{% trans 'Accounts' %}"
-            >
-              {% partial brand %}
-            </div>
-            {% endblock %}
+              <!---->
+              {% block drawer_branding %}
+              <li
+                class="tooltip tooltip-right tooltip-primary before:bg-linear-90 before:from-primary before:to-secondary rtl:before:-bg-linear-90 rtl:tooltip-left"
+                data-tip="{% trans 'Accounts' %}"
+              >
+                {% partial brand %}
+              </li>
+              {% endblock %}
+            </ul>
 
-            <div class="is-drawer-close:hidden flex items-center gap-4">
+            <ul class="navbar-end gap-2 lg:gap-4 is-drawer-close:hidden">
               {% block drawer_header_end %}{% endblock %}
 
-              <div
+              <li
                 class="tooltip tooltip-left rtl:tooltip-right"
                 data-tip="{% trans 'Close' %}"
               >
@@ -325,11 +333,11 @@
                   <i data-lucide="x" class="size-4 lg:size-6"></i>
                   <span class="sr-only">{% trans 'Close' %}</span>
                 </label>
-              </div>
-            </div>
-          </header>
+              </li>
+            </ul>
+          </nav>
 
-          <ul class="menu w-full grow gap-2 p-0 lg:menu-lg">
+          <ul class="menu w-full grow gap-2 p-0 md:menu-lg">
             {% block drawer_start %}{% endblock %}
 
             <!---->
@@ -392,7 +400,7 @@
             {% endblock %}
           </ul>
 
-          <ul class="menu w-full gap-2 p-0 lg:menu-lg">
+          <ul class="menu w-full gap-2 p-0 md:menu-lg">
             {% block drawer_end %}{% endblock %}
 
             <!---->
